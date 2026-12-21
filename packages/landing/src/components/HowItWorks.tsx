@@ -33,7 +33,7 @@ export const HowItWorks = () => (
           ))}
         </ul>
         <a
-          href={`${GITHUB}/tree/main/docs`}
+          href={`${GITHUB}/tree/master/docs`}
           target="_blank"
           rel="noreferrer"
           className="btn btn-neutral mt-7">

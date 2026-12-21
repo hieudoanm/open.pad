@@ -10,7 +10,7 @@ export const Navbar = () => (
   <header className="border-base-300 bg-base-100 sticky top-0 z-50 border-b">
     <nav className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-5">
       <a href="#" className="flex items-center gap-2 font-semibold">
-        <span className="bg-base-content text-base-100 rounded-field flex h-8 w-8 items-center justify-center">
+        <span className="bg-base-100 text-base-content border-base-300 rounded-field flex h-8 w-8 items-center justify-center border">
           <PiHandSwipeLeft className="h-5 w-5" />
         </span>
         OpenPad
