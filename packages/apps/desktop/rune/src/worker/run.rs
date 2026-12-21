@@ -1,20 +1,16 @@
 //! The worker loop: one linear pipeline of commands → capture retry →
-//! engine feed → apply/report. Runs on its own thread; the HUD handle is
-//! driven straight from here because `OverlayHandle` is explicitly
-//! cross-thread — the bezel appears with the adjustment itself instead of
-//! waiting on the main window's poll loop, which sleeps while idle.
+//! engine feed → apply/report. Runs on its own thread and pushes tray title
+//! updates straight from here — rune marshals them onto the main run loop —
+//! so the menu bar never waits on the window's poll loop, which sleeps while
+//! idle.
 
-use std::sync::Arc;
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::time::Duration;
-
-use rune::{OverlayHandle, Tray};
 
 use super::apply::{apply, describe, redundant};
 use super::{LiveOutput, UiEvent, WorkerCommand};
 use crate::config::{ChannelMode, Config};
 use crate::engine::{Engine, EngineEvent, Touch};
-use crate::hud::Hud;
 use crate::platform::{Capture, Control, PlatformControl};
 
 /// Contact-id multiset of a frame, for coalescing decisions. Frames with the
@@ -67,8 +63,7 @@ pub(super) fn run_worker(
     initial: Config,
     command_rx: Receiver<WorkerCommand>,
     events: Sender<UiEvent>,
-    hud: Option<OverlayHandle<Hud>>,
-    tray: Option<Arc<Tray>>,
+    trays: Option<crate::tray::Trays>,
 ) {
     let mut config = initial;
     let mut engine = Engine::new(config.clone());
@@ -79,19 +74,22 @@ pub(super) fn run_worker(
     let mut level_volume: Option<f32> = control.volume_master().ok();
     let mut level_brightness: Option<f32> = control.brightness().ok();
     let mut last_title = String::new();
-    let push_tray = |tray: &Option<Arc<Tray>>,
+    let push_tray = |trays: &Option<crate::tray::Trays>,
                      volume: Option<f32>,
                      brightness: Option<f32>,
                      last: &mut String| {
-        if let Some(tray) = tray {
-            let title = crate::tray::levels_title(volume, brightness);
-            if title != *last {
-                tray.set_title(&title);
-                *last = title;
+        if let Some(trays) = trays {
+            let volume_title = crate::tray::percent_title(volume);
+            let brightness_title = crate::tray::percent_title(brightness);
+            let key = format!("{volume_title}|{brightness_title}");
+            if key != *last {
+                trays.volume.set_title(&volume_title);
+                trays.brightness.set_title(&brightness_title);
+                *last = key;
             }
         }
     };
-    push_tray(&tray, level_volume, level_brightness, &mut last_title);
+    push_tray(&trays, level_volume, level_brightness, &mut last_title);
 
     // Headphone/output detection is expensive (several property round-trips);
     // it changes only when devices do, so it is cached and refreshed on the
@@ -189,10 +187,6 @@ pub(super) fn run_worker(
                         let label = describe(adjustment);
                         match apply(&mut control, adjustment) {
                             Ok(()) => {
-                                if let Some(hud) = &hud {
-                                    hud.update_urgent(move |h, _| h.adjust(adjustment));
-                                    hud.show();
-                                }
                                 match adjustment {
                                     crate::engine::Adjustment::Brightness(value) => {
                                         level_brightness = Some(value);
@@ -202,7 +196,7 @@ pub(super) fn run_worker(
                                         level_volume = Some(value);
                                     }
                                 }
-                                push_tray(&tray, level_volume, level_brightness, &mut last_title);
+                                push_tray(&trays, level_volume, level_brightness, &mut last_title);
                                 let _ = events.send(UiEvent::Adjusted { label, adjustment });
                             }
                             Err(error) => {
@@ -223,7 +217,7 @@ pub(super) fn run_worker(
             if let Ok(value) = control.brightness() {
                 level_brightness = Some(value);
             }
-            push_tray(&tray, level_volume, level_brightness, &mut last_title);
+            push_tray(&trays, level_volume, level_brightness, &mut last_title);
         }
     }
 }

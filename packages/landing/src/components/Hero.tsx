@@ -22,8 +22,8 @@ export const Hero = () => (
         <p className="text-base-content/60 mt-6 max-w-xl text-xl leading-8">
           OpenPad turns the edges of your MacBook trackpad into control
           surfaces: slide up or down the sides for volume, left or right along
-          the top and bottom for brightness — with a live bezel HUD answering
-          every slide.
+          the top and bottom for brightness — with live levels in the menu
+          bar answering every slide.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href={MAC_ARM64} className="btn btn-primary btn-lg">

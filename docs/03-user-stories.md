@@ -5,8 +5,8 @@
 > As a user in a video call, I slide up the right trackpad edge so I can hear
 > the other person better, without leaving full screen.
 
-Acceptance: gesture starts within one frame of contact, volume HUD or
-perceived loudness changes within 100 ms, cursor never moves during the
+Acceptance: gesture starts within one frame of contact, the menu-bar level
+or perceived loudness changes within 100 ms, cursor never moves during the
 gesture.
 
 ## US-2: Brightness in a dim room

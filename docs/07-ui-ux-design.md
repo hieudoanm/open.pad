@@ -20,8 +20,8 @@ screen — depth comes from the live visualization, not navigation.
 | text-faint | `#62666D` | hints |
 | accent | `#5E6AD2` | controls, interactive chrome |
 | accent-soft | `#828FFF` | highlights |
-| volume-zone | `#3B82F6` | volume touch areas — edges, HUD chiclets |
-| brightness-zone | `#EB5757` | brightness touch areas — edges, HUD chiclets |
+| volume-zone | `#3B82F6` | volume touch areas — edges, zone labels |
+| brightness-zone | `#EB5757` | brightness touch areas — edges, zone labels |
 | danger | `#EB5757` | errors (shares the warm red of brightness) |
 
 A light theme mirrors the same structure (white bg, gray-100 panels) behind
@@ -62,18 +62,19 @@ a toggle.
 - Live contacts render as soft dots at normalized positions whenever frames
   arrive, giving immediate "is capture working" feedback.
 
-## On-screen HUD
+## Menu bar readout
 
-- While a slide adjusts volume or brightness, a bezel capsule appears
-  bottom-center of the display: parameter label plus a 16-chiclet meter.
-- The chiclet fill and label use the zone color of the touch area in use —
-  blue for volume (per-channel included), red for brightness — so the bezel
-  reads as an extension of the zone under the finger.
-- Click-through, never focused, floating above status items, excluded from
-  screen capture; auto-hides about a second after the slide ends. macOS 26+
-  draws the system bezel inside WindowServer where nothing external can
-  reach it, so OpenPad draws its own overlay rather than imitating through
-  private API.
+- Two adjacent menu-bar status items carry live percentages: a native
+  `speaker.wave.2.fill` icon with `<volume>%` and a native `sun.max.fill`
+  icon with `<brightness>%` — template bitmaps of the same SF Symbols macOS
+  itself uses, flat monochrome with the menu bar theme.
+- The title updates in the same worker iteration that applies an
+  adjustment, so the readout never lags the system response.
+- The app runs as an accessory — no Dock icon, no Cmd-Tab entry — and
+  closing the window keeps capture alive; the tray menu offers Open/Quit.
+- The macOS system bezel is drawn inside WindowServer where nothing
+  external can reach it, so feedback lives in the menu bar rather than in a
+  custom overlay.
 
 ## Interaction details
 

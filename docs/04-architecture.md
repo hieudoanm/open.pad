@@ -31,7 +31,7 @@
 | --- | --- |
 | Main | Rune/rune-kit UI, config persistence |
 | MT callback threads (system-owned) | receive contact frames; copy normalized contacts into a per-device slot and forward the cross-device union over mpsc — no allocation-heavy work, never call audio/display APIs |
-| Engine worker | consumes contact frames, runs the state machine, dispatches volume/brightness adjustments, drives the HUD overlay directly, emits status events for the UI |
+| Engine worker | consumes contact frames, runs the state machine, dispatches volume/brightness adjustments, pushes menu-bar tray updates, emits status events for the UI |
 
 ## Frame pipeline (smoothness rules)
 
@@ -47,10 +47,10 @@
   is skipped, so a held finger costs no system round-trips.
 - Headphone detection is cached and refreshed on a slow timer; nothing
   queries CoreAudio per frame.
-- The HUD bezel is driven straight from the worker through the overlay's
-  cross-thread handle (`update_urgent` + `show`) in the same iteration as
-  the adjustment itself — it does not depend on the main window's poll
-  loop, which sleeps while idle. No palm filtering: the framework reports
+- The tray title is pushed straight from the worker — rune marshals tray
+  mutations onto the main run loop internally — in the same iteration as
+  the adjustment itself; it does not depend on the main window's poll loop,
+  which sleeps while idle. No palm filtering: the framework reports
   contacts as unclassified exactly at touch-down and during light edge
   slides, so filtering them discards genuine gestures.
 

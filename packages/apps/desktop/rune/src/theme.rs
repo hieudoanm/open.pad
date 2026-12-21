@@ -49,7 +49,7 @@ pub fn amber() -> Color {
 }
 
 /// Cool blue of the volume touch areas (left/right edges) — in the trackpad
-/// visual, the HUD bezel, and every piece of copy that means volume.
+/// visual, and every piece of copy that means volume.
 pub fn volume_zone() -> Color {
     color("#3b82f6", Color::WHITE)
 }

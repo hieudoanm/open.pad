@@ -46,15 +46,23 @@ the bottom-left hardware corner.
 - Both horizontal edges adjust brightness identically — the left/right split
   exists only for volume, matching the stereo channel mental model.
 
-## On-screen HUD
+## Menu bar readout
 
-While an edge gesture adjusts volume or brightness, a click-through bezel
-appears bottom-center of the display: dark capsule, parameter label and a
-16-chiclet live meter, auto-hiding about a second after the slide ends. The
-native macOS bezel cannot be triggered by third parties on macOS 26+ (it is
-drawn inside WindowServer), so OpenPad draws its own as a transparent overlay
-window — floating above status items, never stealing focus, passing all
-clicks through, and excluded from screen capture like the native one.
+Two adjacent status items mirror macOS's own Control Center modules: the
+native `speaker.wave.2.fill` icon with the live volume percentage and the
+native `sun.max.fill` icon with the live brightness percentage — the exact
+SF Symbols the system itself uses, rendered as template images so they tint
+flat white/black with the menu bar theme. Titles update in the same
+iteration the worker applies an adjustment, so a glance upward while
+sliding shows exactly where both dials sit; either menu offers Open/Quit.
+
+## Background operation
+
+OpenPad is a menu-bar utility: it runs in accessory mode, so it never takes
+a Dock slot or a Cmd-Tab position. Closing the config window does not quit
+the app — capture keeps running and the tray stays live, the window's GPU
+memory is released, and the window reopens from the tray menu (or by
+launching the app again).
 
 ## Config screen (single screen)
 

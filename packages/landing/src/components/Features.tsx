@@ -1,6 +1,5 @@
 import {
   PiHandSwipeLeft,
-  PiLightning,
   PiSliders,
   PiSpeakerHigh,
   PiSun,
@@ -36,9 +35,9 @@ const FEATURES: Feature[] = [
     body: 'Gestures start exclusively inside configurable edge margins. Normal cursor movement, clicks and scrolls are never intercepted.',
   },
   {
-    icon: PiLightning,
-    title: 'A bezel that answers every slide',
-    body: 'While you slide, a click-through bezel appears bottom-center with a live 16-segment meter — blue for volume, red for brightness — and vanishes when you lift. Drawn by OpenPad itself, so it works on every macOS version.',
+    icon: PiSpeakerHigh,
+    title: 'Live levels in the menu bar',
+    body: 'A flat speaker icon in the menu bar shows live volume and brightness percentages, updating the instant the system responds. OpenPad runs as a true background utility — no Dock icon, no Cmd-Tab entry, closing the window never quits it.',
   },
   {
     icon: PiTerminal,

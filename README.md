@@ -7,7 +7,7 @@
 OpenPad turns the unused margins of your MacBook trackpad into four precision
 controls — no keys, no menus, no looking away from what you're doing. Rest a
 finger inside an edge and slide: the volume or brightness follows your finger
-continuously, with a live on-screen bezel showing exactly where you are.
+continuously, with live levels in the menu bar showing exactly where you are.
 Normal cursor movement, clicks, and scrolls are never intercepted, because a
 gesture can only ever *begin* inside the edge margins.
 
@@ -22,12 +22,12 @@ gesture can only ever *begin* inside the edge margins.
   for **brightness** (right = brighter). Direction is invertible.
 - **Per-channel volume** — with headphones, the left edge drives the left
   channel and the right edge the right channel (Auto / Always / Never modes).
-- **Live bezel HUD** — a click-through bezel appears bottom-center while you
-  slide, with a 16-chiclet live meter, colour-coded by zone (blue for volume,
-  red for brightness). It draws in the same millisecond the system responds.
-  (On macOS 26+ the system bezel is unreachable by third-party apps — drawn
-  inside WindowServer — so OpenPad renders its own, pixel-close to the native
-  look.)
+- **Menu bar readout** — two status items mirror macOS's own Control
+  Center modules: the native speaker and sun SF Symbols with live volume
+  and brightness percentages, updating in the same millisecond the system
+  responds. OpenPad runs as a true background utility: no Dock icon,
+  no Cmd-Tab entry, and closing the window never quits it — reopen the
+  config from the tray menu whenever you need it.
 - **Real-trackpad visual** — the config window draws the edge zones at your
   hardware's exact physical aspect ratio, queried live from the sensor, with
   live touch dots so you can watch capture working.
