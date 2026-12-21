@@ -21,7 +21,7 @@ let chromium;
 for (const spec of [
   'playwright',
   '@playwright/test',
-  process.env.PLAYWRIGHT_PKG
+  process.env.PLAYWRIGHT_PKG,
 ].filter(Boolean)) {
   try {
     ({ chromium } = require(spec));
@@ -46,7 +46,7 @@ const BASE_PATH = '/open.pad';
 // feature/how-it-works/download sections by anchor, and one full-page shot.
 const SHOTS = [
   { path: '/', name: 'home' },
-  { path: '/#download', name: 'download', scroll: true }
+  { path: '/#download', name: 'download', scroll: true },
 ];
 
 const VIEWPORT = { width: 1600, height: 900 }; // 16:9
@@ -66,7 +66,7 @@ const MIME = {
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8',
-  '.zip': 'application/zip'
+  '.zip': 'application/zip',
 };
 
 async function resolveFile(urlPath) {
@@ -92,7 +92,7 @@ function serve() {
         return;
       }
       res.writeHead(200, {
-        'content-type': MIME[extname(file)] ?? 'application/octet-stream'
+        'content-type': MIME[extname(file)] ?? 'application/octet-stream',
       });
       res.end(await readFile(file));
     });
@@ -111,7 +111,7 @@ try {
   const browser = await chromium.launch();
   const page = await browser.newPage({
     viewport: VIEWPORT,
-    deviceScaleFactor: 2
+    deviceScaleFactor: 2,
   });
 
   // one load — anchors are same-page scrolls, not navigations

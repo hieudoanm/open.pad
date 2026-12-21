@@ -9,14 +9,34 @@ export const metadata: Metadata = {
     title: 'OpenPad — trackpad edges as volume & brightness dials',
     description:
       'Slide along your MacBook trackpad edges to adjust volume and brightness. Headphone-aware per-channel volume. Free and open source.',
-    images: ['/og.png']
-  }
+    images: ['/og.png'],
+  },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+// Applies the stored/system theme before first paint so there is no flash.
+const themeScript = `(() => {
+  try {
+    const stored = localStorage.getItem('theme');
+    const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = stored || (dark ? 'openpaddark' : 'openpadlight');
+  } catch {
+    document.documentElement.dataset.theme = 'openpadlight';
+  }
+})();`;
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en" data-theme="dark">
-      <body className="bg-base-100 text-base-content min-h-screen antialiased">{children}</body>
+    <html lang="en" data-theme="openpadlight">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="bg-base-100 text-base-content min-h-screen antialiased">
+        {children}
+      </body>
     </html>
   );
 }

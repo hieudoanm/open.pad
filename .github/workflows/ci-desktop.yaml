@@ -30,7 +30,7 @@ concurrency:
 jobs:
   app-quality:
     name: App - Quality
-    runs-on: macos-14
+    runs-on: macos-latest
 
     steps:
       - name: Checkout repository
@@ -59,7 +59,7 @@ jobs:
 
   app-build:
     name: App - Build (macOS arm64)
-    runs-on: macos-14
+    runs-on: macos-latest
 
     steps:
       - name: Checkout repository

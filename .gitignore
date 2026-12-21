@@ -8,3 +8,4 @@ dist/
 .env
 .husky/_
 packages/landing/public/downloads/
+next-env.d.ts
