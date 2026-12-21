@@ -1,8 +1,9 @@
 //! The worker: wires capture → engine → control and reports status to the UI.
 
+use std::sync::Arc;
 use std::sync::mpsc::{self, Receiver, Sender};
 
-use rune::OverlayHandle;
+use rune::{OverlayHandle, Tray};
 
 use crate::config::Config;
 use crate::engine::{Adjustment, OutputState, Touch};
@@ -73,9 +74,13 @@ pub struct WorkerHandle {
 /// driven straight from the worker thread — `OverlayHandle` is explicitly
 /// cross-thread — so the bezel appears with the adjustment itself instead of
 /// waiting on the main window's poll loop, which sleeps while idle.
-pub fn start(config: Config, hud: Option<OverlayHandle<Hud>>) -> WorkerHandle {
+pub fn start(
+    config: Config,
+    hud: Option<OverlayHandle<Hud>>,
+    tray: Option<Arc<Tray>>,
+) -> WorkerHandle {
     let (event_tx, events) = mpsc::channel();
     let (commands, command_rx) = mpsc::channel();
-    std::thread::spawn(move || run::run_worker(config, command_rx, event_tx, hud));
+    std::thread::spawn(move || run::run_worker(config, command_rx, event_tx, hud, tray));
     WorkerHandle { events, commands }
 }

@@ -1,6 +1,8 @@
+use std::sync::Arc;
+
 use openpad::state::State;
 use openpad::theme;
-use rune::{App, AppSpec, Cx, El};
+use rune::{App, AppSpec, Cx, El, Tray, TrayEvent};
 
 fn poll(s: &mut State, _t: f64, _tx: &mut rune::Tx) -> bool {
     s.drain_events()
@@ -45,5 +47,24 @@ fn main() {
             }
         });
     }
-    app.init(move || State::new(Some(hud))).run();
+    // Menu-bar tray: live volume/brightness levels beside a dial icon. The
+    // worker pushes title updates directly — rune marshals them onto the
+    // main run loop — and the menu offers Open/Quit.
+    let app_handle = app.handle();
+    let tray = match Tray::new(openpad::tray::spec(), move |event| match event {
+        TrayEvent::Activate { .. } => app_handle.open(),
+        TrayEvent::Menu(id) => match id.as_str() {
+            "open" => app_handle.open(),
+            "quit" => app_handle.quit(),
+            _ => {}
+        },
+        _ => {}
+    }) {
+        Ok(tray) => Some(Arc::new(tray)),
+        Err(error) => {
+            eprintln!("openpad: tray unavailable: {error}");
+            None
+        }
+    };
+    app.init(move || State::new(Some(hud), tray)).run();
 }

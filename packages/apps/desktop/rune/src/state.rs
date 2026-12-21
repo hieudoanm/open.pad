@@ -1,8 +1,9 @@
 //! Application state: config, worker wiring, and live telemetry.
 
+use std::sync::Arc;
 use std::sync::mpsc::{Receiver, Sender};
 
-use rune::OverlayHandle;
+use rune::{OverlayHandle, Tray};
 
 use crate::config::{Config, config_path, load, save};
 use crate::engine::{Edge, Touch};
@@ -33,9 +34,9 @@ pub struct State {
 }
 
 impl State {
-    pub fn new(hud: Option<OverlayHandle<Hud>>) -> Self {
+    pub fn new(hud: Option<OverlayHandle<Hud>>, tray: Option<Arc<Tray>>) -> Self {
         let config = load(&config_path());
-        let worker = start(config.clone(), hud);
+        let worker = start(config.clone(), hud, tray);
         Self {
             pad_ratio: crate::platform::DEFAULT_PAD_RATIO,
             config,

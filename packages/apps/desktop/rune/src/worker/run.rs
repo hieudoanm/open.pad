@@ -4,10 +4,11 @@
 //! cross-thread — the bezel appears with the adjustment itself instead of
 //! waiting on the main window's poll loop, which sleeps while idle.
 
+use std::sync::Arc;
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::time::Duration;
 
-use rune::OverlayHandle;
+use rune::{OverlayHandle, Tray};
 
 use super::apply::{apply, describe, redundant};
 use super::{LiveOutput, UiEvent, WorkerCommand};
@@ -67,10 +68,30 @@ pub(super) fn run_worker(
     command_rx: Receiver<WorkerCommand>,
     events: Sender<UiEvent>,
     hud: Option<OverlayHandle<Hud>>,
+    tray: Option<Arc<Tray>>,
 ) {
     let mut config = initial;
     let mut engine = Engine::new(config.clone());
     let mut control = PlatformControl::default();
+
+    // Menu-bar levels: tracked from live queries and adjustment values,
+    // pushed to the tray only when the rendered title actually changes.
+    let mut level_volume: Option<f32> = control.volume_master().ok();
+    let mut level_brightness: Option<f32> = control.brightness().ok();
+    let mut last_title = String::new();
+    let push_tray = |tray: &Option<Arc<Tray>>,
+                     volume: Option<f32>,
+                     brightness: Option<f32>,
+                     last: &mut String| {
+        if let Some(tray) = tray {
+            let title = crate::tray::levels_title(volume, brightness);
+            if title != *last {
+                tray.set_title(&title);
+                *last = title;
+            }
+        }
+    };
+    push_tray(&tray, level_volume, level_brightness, &mut last_title);
 
     // Headphone/output detection is expensive (several property round-trips);
     // it changes only when devices do, so it is cached and refreshed on the
@@ -172,6 +193,16 @@ pub(super) fn run_worker(
                                     hud.update_urgent(move |h, _| h.adjust(adjustment));
                                     hud.show();
                                 }
+                                match adjustment {
+                                    crate::engine::Adjustment::Brightness(value) => {
+                                        level_brightness = Some(value);
+                                    }
+                                    crate::engine::Adjustment::VolumeMaster(value)
+                                    | crate::engine::Adjustment::VolumeChannel { value, .. } => {
+                                        level_volume = Some(value);
+                                    }
+                                }
+                                push_tray(&tray, level_volume, level_brightness, &mut last_title);
                                 let _ = events.send(UiEvent::Adjusted { label, adjustment });
                             }
                             Err(error) => {
@@ -186,6 +217,13 @@ pub(super) fn run_worker(
         if output_info_at.elapsed() > Duration::from_secs(10) {
             output_info_at = std::time::Instant::now();
             headphones = report_output(&mut control, &events);
+            if let Ok(value) = control.volume_master() {
+                level_volume = Some(value);
+            }
+            if let Ok(value) = control.brightness() {
+                level_brightness = Some(value);
+            }
+            push_tray(&tray, level_volume, level_brightness, &mut last_title);
         }
     }
 }

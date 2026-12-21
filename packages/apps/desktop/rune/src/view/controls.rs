@@ -45,30 +45,77 @@ fn toggle_row(
         )
 }
 
+struct SliderSpec {
+    key: &'static str,
+    title: &'static str,
+    range: std::ops::RangeInclusive<f32>,
+    step: f32,
+    value: f32,
+    value_text: String,
+}
+
+fn slider_block(spec: SliderSpec, k: &Kit, apply: impl Fn(&mut State, f32) + 'static) -> El {
+    let slider = Slider::new(spec.key, spec.value)
+        .range(spec.range)
+        .step(spec.step)
+        .label(spec.title)
+        .hide_label()
+        .value_text(spec.value_text.clone())
+        .width(240.0)
+        .on_change(move |s: &mut State, value, done| {
+            apply(s, value);
+            commit_config(s, done);
+        })
+        .build(k);
+    col()
+        .w_full()
+        .gap(4.0)
+        .child(
+            row()
+                .w_full()
+                .items_end()
+                .child(
+                    text(spec.title)
+                        .font(k.ty.small_medium)
+                        .color(k.c.text_base),
+                )
+                .child(el().grow(1.0))
+                .child(
+                    text(spec.value_text)
+                        .font(k.ty.caption())
+                        .color(k.c.text_muted),
+                ),
+        )
+        .child(slider)
+}
+
 fn sliders(s: &State, k: &Kit) -> Vec<El> {
-    let margin = Slider::new("edge-margin", s.config.edge_margin)
-        .range(0.05..=0.30)
-        .step(0.01)
-        .label("Edge margin")
-        .value_text(format!("{:.0}%", s.config.edge_margin * 100.0))
-        .width(240.0)
-        .on_change(|s: &mut State, value, done| {
-            s.config.edge_margin = value;
-            commit_config(s, done);
-        })
-        .build(k);
-    let sensitivity = Slider::new("sensitivity", s.config.sensitivity)
-        .range(0.25..=4.0)
-        .step(0.05)
-        .label("Sensitivity")
-        .value_text(format!("{:.2}×", s.config.sensitivity))
-        .width(240.0)
-        .on_change(|s: &mut State, value, done| {
-            s.config.sensitivity = value;
-            commit_config(s, done);
-        })
-        .build(k);
-    vec![margin, sensitivity]
+    vec![
+        slider_block(
+            SliderSpec {
+                key: "edge-margin",
+                title: "Edge margin",
+                range: 0.05..=0.30,
+                step: 0.01,
+                value: s.config.edge_margin,
+                value_text: format!("{:.0}%", s.config.edge_margin * 100.0),
+            },
+            k,
+            |s, value| s.config.edge_margin = value,
+        ),
+        slider_block(
+            SliderSpec {
+                key: "sensitivity",
+                title: "Sensitivity",
+                range: 0.25..=4.0,
+                step: 0.05,
+                value: s.config.sensitivity,
+                value_text: format!("{:.2}×", s.config.sensitivity),
+            },
+            k,
+            |s, value| s.config.sensitivity = value,
+        ),
+    ]
 }
 
 fn channel_mode(s: &State, k: &Kit) -> El {
