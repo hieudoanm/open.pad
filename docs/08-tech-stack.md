@@ -22,6 +22,18 @@
 CF/CTM types are declared as minimal externs —
 the FFI surface is small enough to own, and every dependency is audit cost.
 
+## Windows platform layer
+
+| Capability | API | Status |
+| --- | --- | --- |
+| Volume (master + per-channel) | Core Audio `IAudioEndpointVolume` scalars | implemented, needs on-hardware validation |
+| Output device info | `IMMDevice` friendly name + channel count | implemented; headphone detection is the honest friendly-name heuristic |
+| Brightness | `IOCTL_VIDEO_QUERY/SET_DISPLAY_BRIGHTNESS` on `\\.\LCD` | implemented, needs on-hardware validation |
+| Raw trackpad contacts | — | **unavailable**: a driver project, see docs/13 |
+
+The crate compiles for `x86_64-pc-windows-msvc`; capture reports honest
+unavailability and the config UI shows it.
+
 ## Landing
 
 Next.js static export + Tailwind/DaisyUI, pnpm workspace, GitHub Pages

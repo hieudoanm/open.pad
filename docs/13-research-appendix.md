@@ -80,8 +80,11 @@ consumed by the OS gesture stack; userland receives pointer events
 3. **Interception-class signed drivers** — supply-chain and security
    concerns; rejected.
 
-Conclusion: real Windows support is a driver project measured in weeks of
-specialist work. v1 honest posture: macOS functional, Windows config-app
-shell with explicit "capture not yet available" status, download linking
-to the roadmap. The engine and UI are already cross-platform; only the
-capture/control backends differ.
+Conclusion: real Windows capture is a driver project measured in weeks of
+specialist work. The control side is already implemented — volume through
+`IAudioEndpointVolume` (master and per-channel scalars, a cleaner fit than
+the macOS property layer), brightness through the documented
+`IOCTL_VIDEO_*_DISPLAY_BRIGHTNESS` ioctls on the internal panel — and the
+crate compiles for `x86_64-pc-windows-msvc`. What remains for Windows is
+capture (the driver project) and on-hardware validation of the control
+backend; the config UI reports capture as honestly unavailable.

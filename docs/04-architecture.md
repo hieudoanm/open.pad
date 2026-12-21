@@ -21,7 +21,7 @@
 │  │   ├─ volume: CoreAudio HAL (master + per-ch)    │
 │  │   ├─ brightness: DisplayServices private fw     │
 │  │   └─ output info: CoreAudio device enumeration  │
-│  └─ windows: capture/control stubs + research doc  │
+│  └─ windows: control implemented, capture a driver project  │
 └────────────────────────────────────────────────────┘
 ```
 

@@ -41,22 +41,29 @@ pub trait Control {
     fn output_info(&mut self) -> Result<OutputInfo, PlatformError>;
 }
 
-pub use implementation::{Capture, MacosControl as PlatformControl};
+pub use implementation::{Capture, CaptureGuard, MacosControl as PlatformControl};
 
 #[cfg(target_os = "macos")]
 mod implementation {
-    pub use super::macos::{Capture, MacosControl};
+    pub use super::macos::{Capture, CaptureGuard, MacosControl};
 }
 
-#[cfg(not(target_os = "macos"))]
+#[cfg(target_os = "windows")]
 mod implementation {
-    pub use super::stub::{Capture, StubControl as MacosControl};
+    pub use super::windows::{Capture, CaptureGuard, WindowsControl as MacosControl};
+}
+
+#[cfg(not(any(target_os = "macos", target_os = "windows")))]
+mod implementation {
+    pub use super::stub::{Capture, CaptureGuard, StubControl as MacosControl};
 }
 
 #[cfg(target_os = "macos")]
 pub mod macos;
-#[cfg(not(target_os = "macos"))]
+#[cfg(not(any(target_os = "macos", target_os = "windows")))]
 pub mod stub;
+#[cfg(target_os = "windows")]
+pub mod windows;
 
 /// A batch of contacts from one capture frame.
 pub type ContactBatch = Vec<Touch>;
