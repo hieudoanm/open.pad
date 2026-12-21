@@ -20,6 +20,7 @@ for ARCH in "${ARCHES[@]}"; do
   APP="$DIST/stage-$ARCH/OpenPad.app"
   DMG="$DIST/openpad-macos-$ARCH.dmg"
 
+  rustup target add "$TRIPLE"
   cargo build --release -p openpad --target "$TRIPLE"
 
   rm -rf "$APP" "$DMG" "$DMG.sha256" "$DIST/dmg-staging-$ARCH"
