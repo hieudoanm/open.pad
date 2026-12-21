@@ -9,3 +9,4 @@ dist/
 .husky/_
 packages/landing/public/downloads/
 next-env.d.ts
+*.tsbuildinfo
