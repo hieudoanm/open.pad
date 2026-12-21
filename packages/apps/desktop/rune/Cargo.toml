@@ -9,8 +9,8 @@ description = "OpenPad — trackpad edges as volume and brightness dials"
 [dependencies]
 rune = { git = "https://github.com/anomalyco/rune", rev = "be1ddc976a440563649e9b78f1044d9f7699f799" }
 rune-kit = { git = "https://github.com/anomalyco/rune", rev = "be1ddc976a440563649e9b78f1044d9f7699f799", default-features = false, features = ["shell-layout", "table"] }
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
 multitouch = "=0.3.4"
 
 [lints.clippy]
