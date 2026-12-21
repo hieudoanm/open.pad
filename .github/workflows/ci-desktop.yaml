@@ -1,0 +1,91 @@
+name: CI / Desktop
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: ['master']
+    paths:
+      - 'packages/apps/desktop/rune/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'scripts/**'
+      - 'assets/**'
+      - '.github/workflows/ci-desktop.yaml'
+  pull_request:
+    paths:
+      - 'packages/apps/desktop/rune/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'scripts/**'
+      - 'assets/**'
+      - '.github/workflows/ci-desktop.yaml'
+  workflow_dispatch:
+
+concurrency:
+  group: ci-desktop-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app-quality:
+    name: App - Quality
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+
+      - name: Format check
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace
+
+  app-build:
+    name: App - Build (macOS arm64)
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+
+      - name: Package OpenPad.app
+        run: ./scripts/package-app.sh
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: openpad-macos-arm64
+          path: |
+            target/dist/openpad-macos-arm64.dmg
+            target/dist/openpad-macos-arm64.dmg.sha256
+            target/dist/openpad-macos-x86_64.dmg
+            target/dist/openpad-macos-x86_64.dmg.sha256

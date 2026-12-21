@@ -1,0 +1,10 @@
+/target
+node_modules/
+.next/
+out/
+dist/
+*.log
+.DS_Store
+.env
+.husky/_
+packages/landing/public/downloads/
