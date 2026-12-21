@@ -18,9 +18,9 @@ const themeScript = `(() => {
   try {
     const stored = localStorage.getItem('theme');
     const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.dataset.theme = stored || (dark ? 'openpaddark' : 'openpadlight');
+    document.documentElement.dataset.theme = stored || (dark ? 'open-pad-dark' : 'open-pad-light');
   } catch {
-    document.documentElement.dataset.theme = 'openpadlight';
+    document.documentElement.dataset.theme = 'open-pad-light';
   }
 })();`;
 
@@ -30,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="openpadlight">
+    <html lang="en" data-theme="open-pad-light">
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

@@ -18,16 +18,16 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.12",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "daisyui": "^5.1.12",
-    "eslint": "^9.35.0",
+    "eslint": "^10.17.0",
     "eslint-config-next": "^16.0.0",
     "playwright": "1.66.1",
     "prettier": "^3.6.2",
     "prettier-plugin-tailwindcss": "0.8.1",
     "tailwindcss": "^4.1.12",
-    "typescript": "^5.9.2"
+    "typescript": "^6.0.3"
   }
 }

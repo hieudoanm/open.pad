@@ -26,7 +26,7 @@ pnpm e2e:screenshots     # capture screenshots/ from the built out/ export
   always rendered and CSS keyed off `html[data-theme]` picks the visible one,
   so there is no client state, no effect, no hydration mismatch.
 - `src/app/globals.css` — Tailwind v4 import + the custom DaisyUI
-  `openpadlight`/`openpaddark` themes + smooth-scroll rules.
+  `open-pad-light`/`open-pad-dark` themes + smooth-scroll rules.
 - `e2e/screenshots.mjs` — playwright capture of `out/` into `screenshots/`
   (strips the `/open.pad` basePath when serving locally).
 - `public/` — branding synced from `assets/branding` (`logo.svg`, `og.png`, …).
@@ -43,7 +43,7 @@ pnpm e2e:screenshots     # capture screenshots/ from the built out/ export
   Buttons and fields are fully rounded (`--radius-field: 100rem`). Never use
   `btn-outline` — `btn-primary` for the main action, `btn-neutral` or
   `btn-ghost` for secondary.
-- Themes are `openpadlight` (default) and `openpaddark`; the toggle persists
+- Themes are `open-pad-light` (default) and `open-pad-dark`; the toggle persists
   the choice in `localStorage` under `theme`, and the inline script in
   `layout.tsx` applies it before first paint.
 - Download links point at GitHub release assets
@@ -58,3 +58,21 @@ pnpm e2e:screenshots     # capture screenshots/ from the built out/ export
 `pnpm lint` + `pnpm typecheck` + `pnpm build` (static export must produce
 `out/`). Visual changes: rebuild and run `pnpm e2e:screenshots`, then inspect
 `screenshots/`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

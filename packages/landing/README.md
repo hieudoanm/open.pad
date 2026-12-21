@@ -19,7 +19,7 @@ pnpm lint && pnpm typecheck
 ## Design
 
 Single page, flat and monochrome: black/white neutrals with a single accent —
-blue in the light theme, red in the dark theme (`openpadlight`/`openpaddark`
+blue in the light theme, red in the dark theme (`open-pad-light`/`open-pad-dark`
 in `src/app/globals.css`). Fully rounded buttons, no shadows, no outline
 buttons. Theme toggle persists to `localStorage` and is applied before first
 paint by an inline script.

@@ -2,13 +2,13 @@
 
 @plugin 'daisyui' {
   themes:
-    openpadlight --default,
-    openpaddark;
+    open-pad-light --default,
+    open-pad-dark;
 }
 
 /* Light: black on white, blue only where something should pop. */
 @plugin 'daisyui/theme' {
-  name: 'openpadlight';
+  name: 'open-pad-light';
   color-scheme: light;
   --color-base-100: oklch(100% 0 0);
   --color-base-200: oklch(97% 0 0);
@@ -42,7 +42,7 @@
 
 /* Dark: white on black, red only where something should pop. */
 @plugin 'daisyui/theme' {
-  name: 'openpaddark';
+  name: 'open-pad-dark';
   color-scheme: dark;
   --color-base-100: oklch(10% 0 0);
   --color-base-200: oklch(16% 0 0);
@@ -86,9 +86,9 @@ section[id] {
 .theme-icon-sun {
   display: none;
 }
-[data-theme='openpaddark'] .theme-icon-sun {
+[data-theme='open-pad-dark'] .theme-icon-sun {
   display: block;
 }
-[data-theme='openpaddark'] .theme-icon-moon {
+[data-theme='open-pad-dark'] .theme-icon-moon {
   display: none;
 }
