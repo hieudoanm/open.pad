@@ -20,7 +20,7 @@ export const HowItWorks = () => (
   <section id="how-it-works" className="py-16">
     <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-2 lg:items-center">
       <div>
-        <div className="badge badge-primary badge-soft mb-4">How it works</div>
+        <div className="badge border-primary/40 bg-primary/10 text-primary mb-4">How it works</div>
         <h2 className="m-0 text-3xl font-bold tracking-tight md:text-4xl">
           Raw contacts in, hardware control out.
         </h2>
@@ -41,7 +41,7 @@ export const HowItWorks = () => (
           <PiArrowRight className="h-4 w-4" />
         </a>
       </div>
-      <div className="mockup-code text-sm">
+      <div className="mockup-code bg-base-200 text-base-content/80 border-base-300 border text-sm">
         {BUILD_COMMANDS.map((command) => (
           <pre key={command} data-prefix="$">
             <code>{command}</code>

@@ -12,7 +12,7 @@ export const Hero = () => (
   <section className="overflow-hidden pt-16 pb-16 md:pt-24">
     <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1.05fr_0.95fr]">
       <div>
-        <div className="badge badge-primary badge-soft mb-5 gap-2 px-4 py-3">
+        <div className="badge border-primary/40 bg-primary/10 text-primary mb-5 gap-2 px-4 py-3">
           <PiAppleLogo className="h-4 w-4" />
           macOS first · Windows on the roadmap
         </div>
