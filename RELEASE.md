@@ -13,6 +13,10 @@ trackpad use is never intercepted.
 
   Open the dmg, move `OpenPad.app` to `/Applications`. Early builds are
   unsigned: right-click → Open on first launch.
+- `openpad-windows-x86_64.exe` — Windows x86_64 **preview, control-only**.
+  Volume/brightness control is implemented, but trackpad capture is not:
+  precision touchpads never expose raw contacts to user-mode Windows apps,
+  so gestures do not work yet — see `docs/13-research-appendix.md` for the
+  driver project that would change that. Shipped so the build is verifiable,
+  not because it is useful yet.
 - `*.sha256` — checksums for verification.
-
-Windows support is on the roadmap — see `docs/13-research-appendix.md`.

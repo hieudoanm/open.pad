@@ -43,6 +43,7 @@ jobs:
             exit 1
           fi
           gh run download "${run_id}" --name openpad-macos-arm64 --dir dist
+          gh run download "${run_id}" --name openpad-windows-x86_64 --dir dist
 
       - name: Delete existing latest release
         env:
