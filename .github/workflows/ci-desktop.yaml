@@ -89,3 +89,44 @@ jobs:
             target/dist/openpad-macos-arm64.dmg.sha256
             target/dist/openpad-macos-x86_64.dmg
             target/dist/openpad-macos-x86_64.dmg.sha256
+
+  app-build-windows:
+    name: App - Build (Windows x86_64)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Build openpad.exe
+        run: cargo build --release -p openpad
+
+      - name: Checksum
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash target/release/openpad.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  openpad-windows-x86_64.exe" | Out-File -Encoding ascii -NoNewline target/release/openpad-windows-x86_64.exe.sha256
+          Copy-Item target/release/openpad.exe target/release/openpad-windows-x86_64.exe
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: openpad-windows-x86_64
+          path: |
+            target/release/openpad-windows-x86_64.exe
+            target/release/openpad-windows-x86_64.exe.sha256
