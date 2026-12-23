@@ -1,0 +1,7 @@
+# OpenPad
+
+> Slide along your MacBook trackpad edges to adjust volume and brightness. Headphone-aware per-channel volume. Free and open source.
+
+- Site: https://hieudoanm.github.io/open.pad/
+- Source: https://github.com/hieudoanm/open.pad
+- License: MIT

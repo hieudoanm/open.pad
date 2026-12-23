@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://hieudoanm.github.io/open.pad/'),
   title: 'OpenPad — trackpad edges as volume & brightness dials',
   description:
     'Slide along your MacBook trackpad edges to adjust volume and brightness. Headphone-aware per-channel volume. Free and open source.',
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
     title: 'OpenPad — trackpad edges as volume & brightness dials',
     description:
       'Slide along your MacBook trackpad edges to adjust volume and brightness. Headphone-aware per-channel volume. Free and open source.',
+    url: 'https://hieudoanm.github.io/open.pad/',
     images: ['/og.png'],
   },
 };
