@@ -1,3 +1,4 @@
+#[cfg(target_os = "macos")]
 fn main() {
     for device in multitouch::Device::all() {
         println!(
@@ -6,4 +7,9 @@ fn main() {
             device.family_id(),
         );
     }
+}
+
+#[cfg(not(target_os = "macos"))]
+fn main() {
+    eprintln!("probe requires macOS multitouch hardware");
 }
