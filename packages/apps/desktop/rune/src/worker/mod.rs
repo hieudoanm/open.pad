@@ -73,3 +73,51 @@ pub fn start(config: Config, trays: Option<crate::tray::Trays>) -> WorkerHandle 
     std::thread::spawn(move || run::run_worker(config, command_rx, event_tx, trays));
     WorkerHandle { events, commands }
 }
+
+/// Synthetic worker for e2e (`OPENPAD_MOCK=1`): emits plausible capture,
+/// touch-frame and adjustment events without touching trackpad hardware or
+/// system volume/brightness.
+pub fn start_mock(_config: Config) -> WorkerHandle {
+    let (event_tx, events) = mpsc::channel();
+    let (commands, command_rx) = mpsc::channel();
+    std::thread::spawn(move || {
+        let _ = event_tx.send(UiEvent::CaptureRunning {
+            devices: 1,
+            pad_ratio: crate::platform::DEFAULT_PAD_RATIO,
+        });
+        let _ = event_tx.send(UiEvent::OutputInfo {
+            name: "Mock Output".into(),
+            headphones: false,
+        });
+        let mut tick = 0u32;
+        loop {
+            // Drain commands so the channel never fills; config edits are
+            // no-ops in mock mode.
+            while command_rx.try_recv().is_ok() {}
+            tick += 1;
+            let phase = (tick as f32 * 0.04).sin();
+            let touches = vec![
+                Touch {
+                    id: 1,
+                    x: 0.93,
+                    y: 0.5 + 0.28 * phase,
+                },
+                Touch {
+                    id: 2,
+                    x: 0.97,
+                    y: 0.5 - 0.28 * phase,
+                },
+            ];
+            let _ = event_tx.send(UiEvent::TouchFrame(touches));
+            if tick % 10 == 0 {
+                let level = 0.5 + 0.2 * phase;
+                let _ = event_tx.send(UiEvent::Adjusted {
+                    label: format!("volume {:.0}%", level * 100.0),
+                    adjustment: Adjustment::VolumeMaster(level),
+                });
+            }
+            std::thread::sleep(std::time::Duration::from_millis(80));
+        }
+    });
+    WorkerHandle { events, commands }
+}

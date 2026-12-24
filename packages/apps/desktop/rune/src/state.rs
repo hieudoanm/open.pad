@@ -27,12 +27,62 @@ pub struct State {
     pub frame_count: u64,
     pub worker_commands: Sender<WorkerCommand>,
     pub worker_events: Receiver<UiEvent>,
+    /// Light/dark override; `System` follows the OS appearance.
+    pub theme: ThemeMode,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ThemeMode {
+    System,
+    Light,
+    Dark,
+}
+
+impl ThemeMode {
+    /// `RUNE_THEME=light|dark|system` overrides the OS appearance (used by e2e).
+    pub fn from_env() -> Self {
+        match std::env::var("RUNE_THEME").as_deref() {
+            Ok("light") => Self::Light,
+            Ok("dark") => Self::Dark,
+            _ => Self::System,
+        }
+    }
+
+    pub fn effective(self, system_dark: bool) -> bool {
+        match self {
+            Self::System => system_dark,
+            Self::Light => false,
+            Self::Dark => true,
+        }
+    }
+
+    pub fn cycle(self) -> Self {
+        match self {
+            Self::System => Self::Light,
+            Self::Light => Self::Dark,
+            Self::Dark => Self::System,
+        }
+    }
+
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::System => "Auto",
+            Self::Light => "Light",
+            Self::Dark => "Dark",
+        }
+    }
 }
 
 impl State {
     pub fn new(trays: Option<crate::tray::Trays>) -> Self {
         let config = load(&config_path());
-        let worker = start(config.clone(), trays);
+        // `OPENPAD_MOCK=1` swaps the hardware worker for a synthetic one —
+        // e2e/screenshots never touch the real trackpad or system volume.
+        let worker = if std::env::var_os("OPENPAD_MOCK").is_some() {
+            crate::worker::start_mock(config.clone())
+        } else {
+            start(config.clone(), trays)
+        };
         Self {
             pad_ratio: crate::platform::DEFAULT_PAD_RATIO,
             config,
@@ -47,6 +97,7 @@ impl State {
             frame_count: 0,
             worker_commands: worker.commands,
             worker_events: worker.events,
+            theme: ThemeMode::from_env(),
         }
     }
 

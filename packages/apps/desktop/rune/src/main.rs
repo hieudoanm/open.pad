@@ -9,8 +9,7 @@ fn poll(s: &mut State, _t: f64, _tx: &mut rune::Tx) -> bool {
 }
 
 fn view(s: &State, cx: &mut Cx<State>) -> El {
-    let dark = cx.system_dark();
-    let kit = theme::linear_kit(dark);
+    let kit = theme::linear_kit(s.theme.effective(cx.system_dark()));
     openpad::view::view(s, &kit)
 }
 
