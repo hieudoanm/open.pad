@@ -109,7 +109,7 @@ pub fn start_mock(_config: Config) -> WorkerHandle {
                 },
             ];
             let _ = event_tx.send(UiEvent::TouchFrame(touches));
-            if tick % 10 == 0 {
+            if tick.is_multiple_of(10) {
                 let level = 0.5 + 0.2 * phase;
                 let _ = event_tx.send(UiEvent::Adjusted {
                     label: format!("volume {:.0}%", level * 100.0),

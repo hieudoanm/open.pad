@@ -56,6 +56,7 @@ impl ThemeMode {
         }
     }
 
+    #[must_use]
     pub fn cycle(self) -> Self {
         match self {
             Self::System => Self::Light,
