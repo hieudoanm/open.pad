@@ -91,8 +91,18 @@ jobs:
             target/dist/openpad-macos-x86_64.dmg.sha256
 
   app-build-windows:
-    name: App - Build (Windows x86_64)
-    runs-on: windows-latest
+    name: App - Build (Windows ${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            arch: x86_64
+          - os: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            arch: arm64
 
     steps:
       - name: Checkout repository
@@ -114,19 +124,23 @@ jobs:
         run: cargo clippy --workspace --all-targets -- -D warnings
 
       - name: Build openpad.exe
-        run: cargo build --release -p openpad
+        run: |
+          rustup target add ${{ matrix.target }}
+          cargo build --release -p openpad --target ${{ matrix.target }}
 
       - name: Checksum
         shell: pwsh
         run: |
-          $hash = (Get-FileHash target/release/openpad.exe -Algorithm SHA256).Hash.ToLower()
-          "$hash  openpad-windows-x86_64.exe" | Out-File -Encoding ascii -NoNewline target/release/openpad-windows-x86_64.exe.sha256
-          Copy-Item target/release/openpad.exe target/release/openpad-windows-x86_64.exe
+          $exe = "target/${{ matrix.target }}/release/openpad.exe"
+          $out = "target/${{ matrix.target }}/release/openpad-windows-${{ matrix.arch }}.exe"
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  openpad-windows-${{ matrix.arch }}.exe" | Out-File -Encoding ascii -NoNewline "$out.sha256"
+          Copy-Item $exe $out
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: openpad-windows-x86_64
+          name: openpad-windows-${{ matrix.arch }}
           path: |
-            target/release/openpad-windows-x86_64.exe
-            target/release/openpad-windows-x86_64.exe.sha256
+            target/${{ matrix.target }}/release/openpad-windows-${{ matrix.arch }}.exe
+            target/${{ matrix.target }}/release/openpad-windows-${{ matrix.arch }}.exe.sha256
