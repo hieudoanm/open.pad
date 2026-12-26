@@ -6,6 +6,7 @@ import {
   PiTerminal,
 } from 'react-icons/pi';
 import type { IconType } from 'react-icons';
+import Reveal from './Reveal';
 
 interface Feature {
   icon: IconType;
@@ -47,32 +48,34 @@ const FEATURES: Feature[] = [
 ];
 
 export const Features = () => (
-  <section id="features" className="bg-base-200 py-16">
-    <div className="mx-auto max-w-6xl px-5">
-      <div className="mx-auto mb-10 max-w-2xl text-center">
-        <h2 className="m-0 text-3xl font-bold tracking-tight text-balance md:text-4xl">
-          Hardware feel, software implementation
-        </h2>
-        <p className="text-base-content/60 mt-4 text-lg">
-          Continuous adjustment, edge-only activation, and a Rust engine that
-          never gets in the way of normal trackpad use.
-        </p>
+  <Reveal duration={0.5}>
+    <section id="features" className="bg-base-200 py-16">
+      <div className="mx-auto max-w-6xl px-5">
+        <div className="mx-auto mb-10 max-w-2xl text-center">
+          <h2 className="m-0 text-3xl font-bold tracking-tight text-balance md:text-4xl">
+            Hardware feel, software implementation
+          </h2>
+          <p className="text-base-content/60 mt-4 text-lg">
+            Continuous adjustment, edge-only activation, and a Rust engine that
+            never gets in the way of normal trackpad use.
+          </p>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map((feature) => (
+            <article
+              key={feature.title}
+              className="card border-base-300 bg-base-100 border">
+              <div className="card-body p-6">
+                <feature.icon className="text-primary h-6 w-6" />
+                <h3 className="m-0 mt-2 font-semibold">{feature.title}</h3>
+                <p className="text-base-content/60 m-0 text-sm leading-6">
+                  {feature.body}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {FEATURES.map((feature) => (
-          <article
-            key={feature.title}
-            className="card border-base-300 bg-base-100 border">
-            <div className="card-body p-6">
-              <feature.icon className="text-primary h-6 w-6" />
-              <h3 className="m-0 mt-2 font-semibold">{feature.title}</h3>
-              <p className="text-base-content/60 m-0 text-sm leading-6">
-                {feature.body}
-              </p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
+    </section>
+  </Reveal>
 );
