@@ -60,6 +60,10 @@ jobs:
         working-directory: packages/landing
         run: pnpm lint
 
+      - name: Test landing with coverage
+        working-directory: packages/landing
+        run: pnpm run test:coverage
+
       - name: Typecheck
         working-directory: packages/landing
         run: pnpm typecheck
