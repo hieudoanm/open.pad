@@ -1,6 +1,6 @@
 # OpenPad
 
-[![CI / Desktop](https://github.com/hieudoanm/open.pad/actions/workflows/ci-desktop.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/open.pad/actions/workflows/ci-desktop.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI / Desktop](https://github.com/hieudoanm/open.pad/actions/workflows/ci-desktop-rune.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/open.pad/actions/workflows/ci-desktop-rune.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Your trackpad edges are volume and brightness dials.**
 
