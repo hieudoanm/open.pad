@@ -7,8 +7,8 @@ license.workspace = true
 description = "OpenPad — trackpad edges as volume and brightness dials"
 
 [dependencies]
-rune = { git = "https://github.com/anomalyco/rune", rev = "ad92e9e2bace0ca360e2dbce0d112f35efc8668a" }
-rune-kit = { git = "https://github.com/anomalyco/rune", rev = "ad92e9e2bace0ca360e2dbce0d112f35efc8668a", default-features = false, features = ["shell-layout", "table"] }
+rune = { git = "https://github.com/anomalyco/rune", rev = "05d39f85ee6a772a4e92d6789f1faee47c875503" }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "05d39f85ee6a772a4e92d6789f1faee47c875503", default-features = false, features = ["shell-layout", "table"] }
 serde = { version = "=1.0.230", features = ["derive"] }
 serde_json = "=1.0.157"
 
