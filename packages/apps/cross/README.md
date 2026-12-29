@@ -1,4 +1,4 @@
-# packages/apps/desktop — OpenPad desktop app
+# packages/apps/cross — OpenPad desktop app
 
 `openpad` — trackpad edges as volume and brightness dials. Single-binary Rust
 app: pure gesture engine + macOS platform FFI + worker thread + Rune/rune-kit

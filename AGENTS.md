@@ -7,7 +7,7 @@ workspace, MIT.
 
 | Path | What it is |
 | --- | --- |
-| `packages/apps/desktop/rune` | `openpad` crate — gesture engine (pure, tested), macOS platform FFI (`multitouch` crate + hand-rolled CoreAudio/DisplayServices externs), worker thread, Rune/rune-kit UI |
+| `packages/apps/cross/rune` | `openpad` crate — gesture engine (pure, tested), macOS platform FFI (`multitouch` crate + hand-rolled CoreAudio/DisplayServices externs), worker thread, Rune/rune-kit UI |
 | `packages/landing` | Next.js 16 static export → GitHub Pages (`basePath` env-driven) |
 | `docs/` | numbered design series, indexed by `docs/README.md` |
 | `assets/` | branding: `branding/svg/` canonical sources (phosphor glyph, light bg + dark mark), generated `branding/png/`, `OpenPad.icns` |

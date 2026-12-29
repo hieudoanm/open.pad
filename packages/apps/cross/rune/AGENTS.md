@@ -1,4 +1,4 @@
-# packages/apps/desktop/rune — the OpenPad app
+# packages/apps/cross/rune — the OpenPad app
 
 Single-binary Rust app: pure gesture engine + macOS platform FFI + worker +
 Rune/rune-kit config UI. See the repo-root `AGENTS.md` for workspace

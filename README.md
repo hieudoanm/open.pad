@@ -1,6 +1,6 @@
 # OpenPad
 
-[![CI / Desktop](https://github.com/hieudoanm/open.pad/actions/workflows/ci-desktop-rune.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/open.pad/actions/workflows/ci-desktop-rune.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI / Desktop](https://github.com/hieudoanm/open.pad/actions/workflows/ci-cross-rune.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/open.pad/actions/workflows/ci-cross-rune.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Your trackpad edges are volume and brightness dials.**
 
@@ -12,7 +12,7 @@ Normal cursor movement, clicks, and scrolls are never intercepted, because a
 gesture can only ever *begin* inside the edge margins.
 
 <p align="center">
-  <img src="packages/apps/desktop/rune/screenshots/00-config.png" alt="OpenPad config — live trackpad visual, edge zones, controls" width="720" />
+  <img src="packages/apps/cross/rune/screenshots/00-config.png" alt="OpenPad config — live trackpad visual, edge zones, controls" width="720" />
 </p>
 
 ## Features
@@ -99,7 +99,7 @@ Design docs live in [`docs/`](docs/README.md).
 
 | Path | What it is |
 | --- | --- |
-| `packages/apps/desktop/rune` | the app: engine, macOS platform FFI, worker, Rune UI |
+| `packages/apps/cross/rune` | the app: engine, macOS platform FFI, worker, Rune UI |
 | `packages/landing` | Next.js static landing page → GitHub Pages |
 | `docs/` | numbered design series (`00-overview` … `13-research-appendix`) |
 | `assets/` | flat minimal branding, app icon sources |

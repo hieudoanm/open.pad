@@ -7,20 +7,20 @@ on:
   push:
     branches: ['master']
     paths:
-      - 'packages/apps/desktop/rune/**'
+      - 'packages/apps/cross/rune/**'
       - 'Cargo.toml'
       - 'Cargo.lock'
       - 'scripts/**'
       - 'assets/**'
-      - '.github/workflows/ci-desktop-rune.yaml'
+      - '.github/workflows/ci-cross-rune.yaml'
   pull_request:
     paths:
-      - 'packages/apps/desktop/rune/**'
+      - 'packages/apps/cross/rune/**'
       - 'Cargo.toml'
       - 'Cargo.lock'
       - 'scripts/**'
       - 'assets/**'
-      - '.github/workflows/ci-desktop-rune.yaml'
+      - '.github/workflows/ci-cross-rune.yaml'
   workflow_dispatch:
 
 concurrency:

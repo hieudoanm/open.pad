@@ -9,7 +9,7 @@ visual style; the entire app is one config screen.
 ## Run
 
 ```bash
-cd packages/apps/desktop/rune
+cd packages/apps/cross/rune
 cargo run
 ```
 

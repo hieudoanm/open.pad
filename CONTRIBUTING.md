@@ -13,7 +13,7 @@ discussion.
 
 ## Repository layout
 
-- `packages/apps/desktop/rune/` — the Rust app: pure gesture engine
+- `packages/apps/cross/rune/` — the Rust app: pure gesture engine
   (`engine.rs`), macOS platform FFI (`platform/`), worker thread, Rune/rune-kit
   config UI. See its `AGENTS.md`.
 - `packages/landing/` — Next.js static landing page → GitHub Pages.
