@@ -71,15 +71,6 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/open.pad/master/scripts/i
 Windows support is on the roadmap — the raw input layer needs driver-level
 work, tracked in `docs/13-research-appendix.md`.
 
-## Build from source
-
-```sh
-git clone https://github.com/hieudoanm/open.pad.git
-cd open.pad
-cargo test -p openpad
-./scripts/install-local.sh    # builds, packages, installs to /Applications
-```
-
 ## How it works
 
 Raw trackpad contact frames stream into a pure-Rust gesture engine. A touch
@@ -94,27 +85,3 @@ the worker drains to the newest frame each iteration so adjustments track
 your finger at capture frame rate.
 
 Design docs live in [`docs/`](docs/README.md).
-
-## Layout
-
-| Path | What it is |
-| --- | --- |
-| `packages/apps/cross/rune` | the app: engine, macOS platform FFI, worker, Rune UI |
-| `packages/landing` | Next.js static landing page → GitHub Pages |
-| `docs/` | numbered design series (`00-overview` … `13-research-appendix`) |
-| `assets/` | flat minimal branding, app icon sources |
-| `scripts/` | `package-app.sh`, `install-local.sh`, `install.sh`, `release.sh` |
-
-## Development
-
-```sh
-cargo build --workspace
-cargo test --workspace
-cargo clippy --workspace --all-targets -- -D warnings
-cargo fmt --all -- --check
-OPENPAD_SELF_CHECK=1 cargo run -p openpad    # platform validation (probes volume/brightness ±2% and restores)
-pnpm install && pnpm build                    # landing page
-```
-
-Git hooks install via `pnpm install`: lint-staged on pre-commit, commitlint
-(Conventional Commits) on commit-msg.
