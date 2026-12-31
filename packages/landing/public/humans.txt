@@ -1,0 +1,9 @@
+/* TEAM */
+Project: open.pad
+Site: https://hieudoanm.github.io/open.pad/
+Source: https://github.com/hieudoanm/open.pad
+
+/* SITE */
+Last update: 2026/02/24
+Language: English
+Doctype: HTML5
