@@ -48,7 +48,7 @@ gesture can only ever *begin* inside the edge margins.
 
 Download the dmg for your Mac from the
 [**latest release**](https://github.com/hieudoanm/open.pad/releases/latest) —
-`openpad-macos-arm64.dmg` (Apple Silicon) or `openpad-macos-x86_64.dmg`
+`@open.pad/workspace-macos-arm64.dmg` (Apple Silicon) or `@open.pad/workspace-macos-x86_64.dmg`
 (Intel) — open it, and drag **OpenPad** onto **Applications**.
 
 **OpenPad is not signed with an Apple Developer certificate** (it's a free,

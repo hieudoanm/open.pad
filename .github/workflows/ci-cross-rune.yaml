@@ -87,12 +87,12 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: openpad-macos-arm64
+          name: @open.pad/workspace-macos-arm64
           path: |
-            target/dist/openpad-macos-arm64.dmg
-            target/dist/openpad-macos-arm64.dmg.sha256
-            target/dist/openpad-macos-x86_64.dmg
-            target/dist/openpad-macos-x86_64.dmg.sha256
+            target/dist/@open.pad/workspace-macos-arm64.dmg
+            target/dist/@open.pad/workspace-macos-arm64.dmg.sha256
+            target/dist/@open.pad/workspace-macos-x86_64.dmg
+            target/dist/@open.pad/workspace-macos-x86_64.dmg.sha256
 
   app-build-windows:
     name: App - Build (Windows ${{ matrix.target }})
@@ -131,23 +131,23 @@ jobs:
 
       - name: Install Rust target ${{ matrix.target }}
         run: ovm component add --target "${{ matrix.target }}"
-      - name: Build openpad.exe
+      - name: Build @open.pad/workspace.exe
         run: |
-          cargo build --release -p openpad --target ${{ matrix.target }}
+          cargo build --release -p @open.pad/workspace --target ${{ matrix.target }}
 
       - name: Checksum
         shell: pwsh
         run: |
-          $exe = "target/${{ matrix.target }}/release/openpad.exe"
-          $out = "target/${{ matrix.target }}/release/openpad-windows-${{ matrix.arch }}.exe"
+          $exe = "target/${{ matrix.target }}/release/@open.pad/workspace.exe"
+          $out = "target/${{ matrix.target }}/release/@open.pad/workspace-windows-${{ matrix.arch }}.exe"
           $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
-          "$hash  openpad-windows-${{ matrix.arch }}.exe" | Out-File -Encoding ascii -NoNewline "$out.sha256"
+          "$hash  @open.pad/workspace-windows-${{ matrix.arch }}.exe" | Out-File -Encoding ascii -NoNewline "$out.sha256"
           Copy-Item $exe $out
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: openpad-windows-${{ matrix.arch }}
+          name: @open.pad/workspace-windows-${{ matrix.arch }}
           path: |
-            target/${{ matrix.target }}/release/openpad-windows-${{ matrix.arch }}.exe
-            target/${{ matrix.target }}/release/openpad-windows-${{ matrix.arch }}.exe.sha256
+            target/${{ matrix.target }}/release/@open.pad/workspace-windows-${{ matrix.arch }}.exe
+            target/${{ matrix.target }}/release/@open.pad/workspace-windows-${{ matrix.arch }}.exe.sha256

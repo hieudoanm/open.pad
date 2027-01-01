@@ -8,12 +8,12 @@ trackpad use is never intercepted.
 
 ### Assets
 
-- `openpad-macos-arm64.dmg` — macOS Apple Silicon, macOS 14 or newer.
-- `openpad-macos-x86_64.dmg` — macOS Intel, macOS 14 or newer.
+- `@open.pad/workspace-macos-arm64.dmg` — macOS Apple Silicon, macOS 14 or newer.
+- `@open.pad/workspace-macos-x86_64.dmg` — macOS Intel, macOS 14 or newer.
 
   Open the dmg, move `OpenPad.app` to `/Applications`. Early builds are
   unsigned: right-click → Open on first launch.
-- `openpad-windows-x86_64.exe` — Windows x86_64 **preview, control-only**.
+- `@open.pad/workspace-windows-x86_64.exe` — Windows x86_64 **preview, control-only**.
   Volume/brightness control is implemented, but trackpad capture is not:
   precision touchpads never expose raw contacts to user-mode Windows apps,
   so gestures do not work yet — see `docs/13-research-appendix.md` for the

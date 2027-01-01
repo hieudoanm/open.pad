@@ -1,5 +1,5 @@
 {
-  "name": "openpad-landing",
+  "name": "@open.pad/landing",
   "version": "0.0.1",
   "private": true,
   "scripts": {

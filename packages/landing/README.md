@@ -1,4 +1,4 @@
-# openpad-landing
+# @open.pad/landing
 
 The OpenPad landing page — Next.js static export, Tailwind CSS v4, DaisyUI 5.
 Deployed to GitHub Pages at <https://hieudoanm.github.io/open.pad/>.
@@ -24,5 +24,5 @@ in `src/app/globals.css`). Fully rounded buttons, no shadows, no outline
 buttons. Theme toggle persists to `localStorage` and is applied before first
 paint by an inline script.
 
-Downloads are served from GitHub Releases (`openpad-macos-arm64.dmg`,
-`openpad-macos-x86_64.dmg`); nothing binary lives in this package.
+Downloads are served from GitHub Releases (`@open.pad/workspace-macos-arm64.dmg`,
+`@open.pad/workspace-macos-x86_64.dmg`); nothing binary lives in this package.

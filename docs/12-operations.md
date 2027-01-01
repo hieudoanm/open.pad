@@ -5,7 +5,7 @@
 v1 runs while the config app is open or minimized. A true background daemon
 (LaunchAgent) is a v1.1 item:
 
-- `~/Library/LaunchAgents/com.openpad.agent.plist` installed/removed by the
+- `~/Library/LaunchAgents/com.@open.pad/workspace.agent.plist` installed/removed by the
   app when "launch at login" is toggled.
 - The agent runs the same binary with `--daemon` (no window).
 
@@ -15,7 +15,7 @@ v1 runs while the config app is open or minimized. A true background daemon
 - Release builds keep a small ring buffer of the last 100 events, viewable
   in the status section — no log files by default.
 - `OPENPAD_LOG=1` enables file logging at
-  `~/Library/Logs/openpad.log` (macOS) for support scenarios.
+  `~/Library/Logs/@open.pad/workspace.log` (macOS) for support scenarios.
 
 ## Upgrades
 

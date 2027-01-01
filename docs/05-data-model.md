@@ -4,9 +4,9 @@
 
 Persisted as JSON at platform config locations:
 
-- macOS: `~/Library/Application Support/openpad/config.json`
-- Windows: `%APPDATA%/openpad/config.json`
-- Linux: `~/.config/openpad/config.json`
+- macOS: `~/Library/Application Support/@open.pad/workspace/config.json`
+- Windows: `%APPDATA%/@open.pad/workspace/config.json`
+- Linux: `~/.config/@open.pad/workspace/config.json`
 
 Writes are atomic (temp file + rename). A corrupt file falls back to
 defaults with the broken copy preserved as `config.json.broken`.

@@ -47,7 +47,7 @@ pnpm e2e:screenshots     # capture screenshots/ from the built out/ export
   the choice in `localStorage` under `theme`, and the inline script in
   `layout.tsx` applies it before first paint.
 - Download links point at GitHub release assets
-  (`releases/latest/download/openpad-macos-{arm64,x86_64}.dmg`) — never commit
+  (`releases/latest/download/@open.pad/workspace-macos-{arm64,x86_64}.dmg`) — never commit
   binaries into `public/`.
 - Icons: `react-icons/pi` (Phosphor) only.
 - Formatting: prettier + prettier-plugin-tailwindcss (`.prettierrc.json`); run

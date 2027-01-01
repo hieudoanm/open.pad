@@ -10,8 +10,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 cd "$ROOT/target/dist"
 gh release create "$VERSION" \
-  openpad-macos-arm64.dmg openpad-macos-arm64.dmg.sha256 \
-  openpad-macos-x86_64.dmg openpad-macos-x86_64.dmg.sha256 \
+  @open.pad/workspace-macos-arm64.dmg @open.pad/workspace-macos-arm64.dmg.sha256 \
+  @open.pad/workspace-macos-x86_64.dmg @open.pad/workspace-macos-x86_64.dmg.sha256 \
   --repo hieudoanm/open.pad \
   --title "OpenPad $VERSION" \
   --notes "Trackpad edges as volume and brightness dials. macOS Apple Silicon build — early, unsigned: right-click → Open on first launch."

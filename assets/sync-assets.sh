@@ -43,7 +43,7 @@ if [ -f "$BRANDING_SVG/og.svg" ]; then
 fi
 
 if command -v magick >/dev/null 2>&1 && [ -f "$PUBLIC_DIR/logo.svg" ]; then
-  TMP_PNG="$(mktemp -t openpad-logo).png"
+  TMP_PNG="$(mktemp -t @open.pad/workspace-logo).png"
   trap 'rm -f "$TMP_PNG"' EXIT
   rsvg-convert -w 256 -h 256 -o "$TMP_PNG" "$PUBLIC_DIR/logo.svg"
   magick "$TMP_PNG" \

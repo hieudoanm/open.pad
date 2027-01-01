@@ -13,7 +13,7 @@ const STEPS = [
 const BUILD_COMMANDS = [
   'git clone https://github.com/hieudoanm/open.pad.git',
   'cd open.pad',
-  'cargo test -p openpad',
+  'cargo test -p @open.pad/workspace',
   './scripts/install-local.sh',
 ];
 

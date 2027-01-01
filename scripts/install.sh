@@ -8,7 +8,7 @@ case "$(uname -m)" in
   x86_64) ARCH="x86_64" ;;
   *) echo "unsupported architecture: $(uname -m)" >&2; exit 1 ;;
 esac
-ASSET="openpad-macos-$ARCH.dmg"
+ASSET="@open.pad/workspace-macos-$ARCH.dmg"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 

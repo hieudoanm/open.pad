@@ -18,7 +18,7 @@ OPENPAD_SELF_CHECK=1 cargo run     # FFI validation — probes volume/brightness
 - `src/engine.rs` — pure gesture engine: contact frames in, adjustment events
   out. No FFI/threads/OS. Fully unit-tested.
 - `src/config.rs` — config model + atomic persistence (temp+rename) in
-  `~/Library/Application Support/openpad/config.json`.
+  `~/Library/Application Support/@open.pad/workspace/config.json`.
 - `src/platform/` — `Capture`/`Control` traits; `macos.rs` uses the
   `multitouch` crate for raw contacts plus hand-rolled CoreAudio /
   DisplayServices externs; `stub.rs` keeps other platforms compileable.
