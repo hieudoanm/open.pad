@@ -99,7 +99,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "openpad"
+name = "@open.pad/workspace"
 version = "0.0.1"
 dependencies = [
  "multitouch",

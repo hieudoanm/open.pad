@@ -23,7 +23,7 @@ cargo fmt --all -- --check
 OPENPAD_SELF_CHECK=1 cargo run -p openpad   # FFI validation: probes volume/brightness ±2%, restores
 ./scripts/package-app.sh                    # full release packaging
 pnpm install                                # also installs husky hooks
-pnpm --filter openpad-landing build         # landing static export
+pnpm --filter @open.pad/landing build         # landing static export
 cd packages/landing && pnpm e2e:screenshots  # headless-chromium captures → screenshots/ (build first)
 ```
 
