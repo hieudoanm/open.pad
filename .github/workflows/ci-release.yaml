@@ -41,9 +41,9 @@ jobs:
             echo "::warning::No successful ci-cross-rune run found; skipping these artifacts"
             exit 0
           fi
-          gh run download "${run_id}" --name @open.pad/workspace-macos-arm64 --dir dist
-          gh run download "${run_id}" --name @open.pad/workspace-windows-x86_64 --dir dist
-          gh run download "${run_id}" --name @open.pad/workspace-windows-arm64 --dir dist
+          gh run download "${run_id}" --name openpad-macos-arm64 --dir dist
+          gh run download "${run_id}" --name openpad-windows-x86_64 --dir dist
+          gh run download "${run_id}" --name openpad-windows-arm64 --dir dist
 
       - name: Delete existing latest release
         env:

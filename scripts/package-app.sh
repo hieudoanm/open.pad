@@ -18,14 +18,14 @@ triple_for() {
 for ARCH in "${ARCHES[@]}"; do
   TRIPLE="$(triple_for "$ARCH")"
   APP="$DIST/stage-$ARCH/OpenPad.app"
-  DMG="$DIST/@open.pad/workspace-macos-$ARCH.dmg"
+  DMG="$DIST/openpad-macos-$ARCH.dmg"
 
   rustup target add "$TRIPLE"
-  cargo build --release -p @open.pad/workspace --target "$TRIPLE"
+  cargo build --release -p openpad --target "$TRIPLE"
 
   rm -rf "$APP" "$DMG" "$DMG.sha256" "$DIST/dmg-staging-$ARCH"
   mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-  cp "$ROOT/target/$TRIPLE/release/@open.pad/workspace" "$APP/Contents/MacOS/OpenPad"
+  cp "$ROOT/target/$TRIPLE/release/openpad" "$APP/Contents/MacOS/OpenPad"
   cp "$ROOT/assets/OpenPad.icns" "$APP/Contents/Resources/OpenPad.icns"
   chmod +x "$APP/Contents/MacOS/OpenPad"
 
@@ -37,7 +37,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
   <key>CFBundleDevelopmentRegion</key><string>en</string>
   <key>CFBundleDisplayName</key><string>OpenPad</string>
   <key>CFBundleExecutable</key><string>OpenPad</string>
-  <key>CFBundleIdentifier</key><string>com.@open.pad/workspace.app</string>
+  <key>CFBundleIdentifier</key><string>com.openpad.app</string>
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
   <key>CFBundleIconFile</key><string>OpenPad</string>
   <key>CFBundleName</key><string>OpenPad</string>

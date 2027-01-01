@@ -4,7 +4,7 @@
 
 - `scripts/package-app.sh` builds `--release`, assembles `OpenPad.app`
   (binary + icon + Info.plist), ad-hoc signs, and zips as
-  `@open.pad/workspace-macos-{arm64,x86_64}.dmg` plus SHA256s.
+  `openpad-macos-{arm64,x86_64}.dmg` plus SHA256s.
 - Unsigned/ad-hoc during early development: first launch requires
   right-click → Open; the landing page states this plainly.
 - Signed + notarized distribution is planned once an Apple Developer
@@ -25,8 +25,8 @@
 Static Next.js export in `packages/landing`, deployed to GitHub Pages.
 Download actions point at release assets:
 
-- macOS: `@open.pad/workspace-macos-arm64.dmg` (Apple Silicon), `@open.pad/workspace-macos-x86_64.dmg` (Intel)
-- Windows: `@open.pad/workspace-windows-x86_64.zip` (roadmap track — the button links to
+- macOS: `openpad-macos-arm64.dmg` (Apple Silicon), `openpad-macos-x86_64.dmg` (Intel)
+- Windows: `openpad-windows-x86_64.zip` (roadmap track — the button links to
   the releases page until the first Windows build exists)
 
 ## Windows packaging (roadmap)

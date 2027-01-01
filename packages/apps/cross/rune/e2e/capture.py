@@ -23,8 +23,8 @@ APP_DIR = Path(__file__).resolve().parent.parent
 E2E_DIR = Path(__file__).resolve().parent
 SHOTS = E2E_DIR / "screenshots"
 REPO_ROOT = APP_DIR.parents[3]
-# @open.pad/workspace is a workspace member — binary lands in the repo-root target dir.
-DEFAULT_BINARY = REPO_ROOT / "target" / "debug" / "@open.pad/workspace"
+# openpad is a workspace member — binary lands in the repo-root target dir.
+DEFAULT_BINARY = REPO_ROOT / "target" / "debug" / "openpad"
 
 SCENARIOS = [
     ("01-config", {}),

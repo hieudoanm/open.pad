@@ -33,7 +33,7 @@ OPENPAD_SELF_CHECK=1 cargo run
 - Live trackpad visual: edge zones light up during gestures, contacts render
   as dots in real time.
 - Tunable edge margin, sensitivity, invertible direction; config persists
-  atomically to `~/Library/Application Support/@open.pad/workspace/config.json`.
+  atomically to `~/Library/Application Support/openpad/config.json`.
 
 ## Layout
 
